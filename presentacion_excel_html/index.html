@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Presentación — Proyección</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">E</div>
+      <div class="brand-text">
+        <div class="brand-title">Proyección ejecutiva</div>
+        <div class="brand-sub" id="brandSub">Cargando…</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn ghost" id="btnOverview" title="Ver índice">Índice</button>
+      <button class="btn" id="btnExport" title="Exportar a PDF (imprimir)">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="deck" aria-live="polite">
+    <!-- Slide 1 -->
+    <section class="slide active" data-title="Portada">
+      <div class="hero">
+        <div class="pill">Reporte ejecutivo</div>
+        <h1 id="title">Proyección Presupuestal y Convenios</h1>
+        <p class="lead">
+          Resumen visual de presupuesto, proyecciones por periodo y convenios — listo para presentar.
+        </p>
+
+        <div class="kpi-grid" id="kpiHero"></div>
+
+        <div class="hint">
+          Usa <b>←</b> / <b>→</b> o <b>Scroll</b> para navegar · <b>F</b> pantalla completa
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-title="Resumen">
+      <div class="grid two">
+        <div class="card">
+          <h2>Resumen</h2>
+          <ul class="bullets" id="summaryBullets"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Distribución de proyecciones</h2>
+          <div class="chart-wrap">
+            <canvas id="chartProyecciones" width="900" height="520" aria-label="Barras de proyecciones"></canvas>
+          </div>
+          <div class="caption">Comparación: Acta 49 (Nov) vs Proyección Dic vs Proyección al 26 Ene.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-title="Saldo disponible">
+      <div class="grid two">
+        <div class="card">
+          <h2>Presupuesto disponible</h2>
+          <div class="big-number" id="presupuestoDisponible">—</div>
+          <div class="muted">Base para el cálculo de saldo y ejecución proyectada.</div>
+
+          <div class="split" style="margin-top:18px">
+            <div class="mini card-inset">
+              <div class="mini-title">Saldo después de Nov</div>
+              <div class="mini-value" id="saldoNov">—</div>
+            </div>
+            <div class="mini card-inset">
+              <div class="mini-title">Saldo después de Dic</div>
+              <div class="mini-value" id="saldoDic">—</div>
+            </div>
+            <div class="mini card-inset">
+              <div class="mini-title">Saldo al 26 Ene</div>
+              <div class="mini-value" id="saldoEne">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Detalle por periodos</h2>
+          <div class="table-wrap">
+            <table class="table" id="tablaPeriodos">
+              <thead>
+                <tr><th>Periodo</th><th style="text-align:right">Valor</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="chart-wrap" style="margin-top:14px">
+            <canvas id="chartPeriodos" width="900" height="420" aria-label="Barras por periodo"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-title="Cierre del contrato">
+      <div class="grid two">
+        <div class="card">
+          <h2>Proyección al cierre del contrato</h2>
+          <div class="kpi-grid" id="kpiCierre"></div>
+          <p class="muted" style="margin-top:12px">
+            Indicadores de ejecución proyectada vs saldo sin ejecutar.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Ejecutado vs sin ejecutar</h2>
+          <div class="chart-wrap">
+            <canvas id="chartCierre" width="900" height="520" aria-label="Donut ejecutado vs sin ejecutar"></canvas>
+          </div>
+          <div class="caption">Relación porcentual de la proyección a cierre.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-title="Convenios">
+      <div class="grid two">
+        <div class="card">
+          <h2>Convenios (Hoja2)</h2>
+          <div class="kpi-grid" id="kpiConvenios"></div>
+
+          <div class="table-wrap" style="margin-top:14px">
+            <table class="table" id="tablaConvenios">
+              <thead>
+                <tr><th>Convenio</th><th style="text-align:right">Valor</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Distribución por convenio</h2>
+          <div class="chart-wrap">
+            <canvas id="chartConvenios" width="900" height="520" aria-label="Donut convenios"></canvas>
+          </div>
+          <div class="caption">Participación de cada convenio sobre el subtotal.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-title="Plan de ejecución">
+      <div class="grid two">
+        <div class="card">
+          <h2>Ejecución proyectada</h2>
+          <ul class="bullets" id="bulletsEjecucion"></ul>
+
+          <div class="callout">
+            <div class="callout-title">Mensaje para la presentación</div>
+            <div class="callout-body" id="mensajeFinal">
+              — 
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Timeline (Diciembre → 26 Ene)</h2>
+          <div class="chart-wrap">
+            <canvas id="chartTimeline" width="900" height="520" aria-label="Timeline de ejecución"></canvas>
+          </div>
+          <div class="caption">Hitos de ejecución con saldo esperado.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-title="Cierre">
+      <div class="hero">
+        <div class="pill">Fin</div>
+        <h1>¿Preguntas?</h1>
+        <p class="lead">Puedes imprimir esta presentación en PDF desde el botón de arriba.</p>
+
+        <div class="actions">
+          <button class="btn" id="btnRestart">Volver al inicio</button>
+          <button class="btn ghost" id="btnFull">Pantalla completa</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Navegación de diapositivas">
+    <button class="nav-btn" id="prev" aria-label="Anterior">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="next" aria-label="Siguiente">›</button>
+  </nav>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">Índice</div>
+        <button class="btn ghost" id="modalClose">Cerrar</button>
+      </div>
+      <div class="modal-body" id="modalList"></div>
+      <div class="modal-foot">
+        <div class="muted">Tip: también puedes usar las teclas ← / →.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

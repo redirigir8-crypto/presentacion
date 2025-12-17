@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "titulo": "Proyección Presupuestal y Convenios",
+    "fecha": "2025-12-17",
+    "moneda": "COP",
+    "fuente": "proyección (1).xlsx"
+  },
+  "hoja1": {
+    "presupuesto_disponible": 12239828330,
+    "valor_acta49_noviembre_2025": 3638579257,
+    "proyectado_diciembre_2025": 3601510394,
+    "proyectado_hasta_26ene_2026": 3601510394,
+    "saldo_despues_pago": {
+      "despues_noviembre": 8601249073,
+      "despues_diciembre": 4999738679,
+      "despues_26ene": 1398228285
+    },
+    "periodos": [
+      {
+        "periodo": "Octubre 2025 (pagado)",
+        "valor": 3564441531
+      },
+      {
+        "periodo": "Noviembre 2025 (a pagar)",
+        "valor": 3638579257
+      },
+      {
+        "periodo": "Diciembre 2025 (proyectado)",
+        "valor": 3601510394
+      },
+      {
+        "periodo": "Hasta 26 Ene 2026 (proyectado)",
+        "valor": 3601510394
+      }
+    ],
+    "cierre_contrato": {
+      "ejecutado_proyectado": 10841600045,
+      "sin_ejecutar_proyectado": 1398228285
+    }
+  },
+  "hoja2": {
+    "presupuesto_total_convenios": 187507499,
+    "convenios": [
+      {
+        "nombre": "IDU",
+        "valor": 101363817
+      },
+      {
+        "nombre": "KENNEDY",
+        "valor": 76104526
+      },
+      {
+        "nombre": "USAQUEN",
+        "valor": 7545697
+      }
+    ],
+    "subtotal_convenios": 185014040,
+    "saldo_despues_pago_proyectado": 2493459,
+    "ejecucion_proyectada": [
+      {
+        "hito": "Diciembre 2025",
+        "valor": 1246729.5
+      },
+      {
+        "hito": "26 Ene 2026",
+        "valor": 1246729.5
+      }
+    ],
+    "saldo_final": 0
+  }
+}
